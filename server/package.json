@@ -1,0 +1,21 @@
+{
+  "name": "exat-os-server",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply exat-os --local",
+    "dev:reset": "rm -rf .wrangler/state && wrangler d1 migrations apply exat-os --local",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "private": true,
+  "type": "module"
+}

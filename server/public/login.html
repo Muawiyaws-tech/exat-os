@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<meta name="robots" content="noindex,nofollow">
+<title>تسجيل الدخول — EXAT OS</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body>
+<main class="shell">
+  <section class="brandside" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="brandtop">
+      <img src="/assets/logo.png" alt="" class="wordmark">
+      <span class="kicker"><i></i>INTERNAL SYSTEM</span>
+    </div>
+    <div class="brandmid">
+      <div class="num">OS</div>
+      <h1 class="latin">Operating<br>System<span>.</span></h1>
+      <p class="ar">نظام إدارة إكسات ميديا<br>المهام، العملاء، الفريق، والمالية في مكان واحد.</p>
+    </div>
+    <div class="brandfoot">
+      <span>EXAT MEDIA AGENCY</span>
+      <span class="ltr">SECURE ACCESS — 2FA · ENCRYPTED SESSION</span>
+    </div>
+  </section>
+
+  <section class="formside">
+    <div class="mobilebrand"><img src="/assets/logo.png" alt="EXAT"></div>
+    <div class="card" id="card" aria-live="polite">
+
+      <!-- Sign in -->
+      <form class="view" id="v-login" novalidate>
+        <div class="step"><span class="ltr">01</span> تسجيل الدخول</div>
+        <h2>أهلاً بعودتك</h2>
+        <p class="lead">ادخل بحسابك في نظام إكسات الداخلي.</p>
+        <label class="field"><span>البريد الإلكتروني</span>
+          <input type="email" name="email" autocomplete="username" inputmode="email" dir="ltr" required></label>
+        <label class="field"><span>كلمة المرور</span>
+          <div class="pw"><input type="password" name="password" autocomplete="current-password" dir="ltr" required>
+          <button type="button" class="eye" data-eye aria-label="إظهار كلمة المرور"></button></div></label>
+        <div class="row">
+          <label class="check"><input type="checkbox" name="remember"><i></i> تذكرني على هذا الجهاز</label>
+          <a href="#forgot" data-go="forgot">نسيت كلمة المرور؟</a>
+        </div>
+        <div class="msg" role="alert"></div>
+        <button class="primary" type="submit"><span>دخول</span></button>
+      </form>
+
+      <!-- OTP -->
+      <form class="view" id="v-otp" novalidate hidden>
+        <div class="step"><span class="ltr">02</span> التحقق بخطوتين</div>
+        <h2>أدخل رمز التحقق</h2>
+        <p class="lead" id="otp-lead">أرسلنا رمزاً من 6 أرقام.</p>
+        <div class="otp" dir="ltr">
+          <input inputmode="numeric" maxlength="1" aria-label="الرقم 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="الرقم 2"><input inputmode="numeric" maxlength="1" aria-label="الرقم 3"><span class="dash"></span><input inputmode="numeric" maxlength="1" aria-label="الرقم 4"><input inputmode="numeric" maxlength="1" aria-label="الرقم 5"><input inputmode="numeric" maxlength="1" aria-label="الرقم 6">
+        </div>
+        <label class="check"><input type="checkbox" name="trust"><i></i> هذا جهازي الشخصي، لا تطلب الرمز عليه لمدة 30 يوماً</label>
+        <div class="msg" role="alert"></div>
+        <button class="primary" type="submit"><span>تحقق ودخول</span></button>
+        <div class="alt">
+          <button type="button" class="link" id="resend">إعادة إرسال الرمز</button>
+          <span id="alt-methods"></span>
+        </div>
+        <button type="button" class="back" data-go="login">رجوع</button>
+      </form>
+
+      <!-- Forgot -->
+      <form class="view" id="v-forgot" novalidate hidden>
+        <div class="step"><span class="ltr">—</span> استعادة الحساب</div>
+        <h2>نسيت كلمة المرور؟</h2>
+        <p class="lead">اكتب بريدك، وإذا كان مسجلاً عندنا بيوصلك رابط لتعيين كلمة مرور جديدة. الرابط صالح 30 دقيقة.</p>
+        <label class="field"><span>البريد الإلكتروني</span>
+          <input type="email" name="email" autocomplete="username" dir="ltr" required></label>
+        <div class="msg" role="alert"></div>
+        <button class="primary" type="submit"><span>إرسال الرابط</span></button>
+        <button type="button" class="back" data-go="login">رجوع لتسجيل الدخول</button>
+      </form>
+
+      <!-- Sent -->
+      <div class="view" id="v-sent" hidden>
+        <div class="seal ok"></div>
+        <h2>افحص بريدك</h2>
+        <p class="lead">إذا كان البريد مسجلاً في النظام، وصلك رابط إعادة التعيين. افحص كمان مجلد الرسائل غير المرغوبة.</p>
+        <button type="button" class="back" data-go="login">رجوع لتسجيل الدخول</button>
+      </div>
+
+      <!-- New password (reset / invite / setup) -->
+      <form class="view" id="v-newpw" novalidate hidden>
+        <div class="step" id="np-step"><span class="ltr">—</span> كلمة مرور جديدة</div>
+        <h2 id="np-title">كلمة مرور جديدة</h2>
+        <p class="lead" id="np-lead"></p>
+        <div id="np-setup" hidden>
+          <label class="field"><span>رمز التهيئة</span><input name="setupToken" dir="ltr" autocomplete="off"></label>
+          <label class="field"><span>الاسم</span><input name="name" autocomplete="name"></label>
+          <label class="field"><span>البريد الإلكتروني</span><input type="email" name="email" dir="ltr" autocomplete="username"></label>
+        </div>
+        <input type="email" name="hiddenEmail" autocomplete="username" hidden>
+        <label class="field"><span>كلمة المرور</span>
+          <div class="pw"><input type="password" name="password" autocomplete="new-password" dir="ltr" required minlength="10">
+          <button type="button" class="eye" data-eye aria-label="إظهار كلمة المرور"></button></div></label>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <ul class="rules">
+          <li data-rule="len">10 أحرف على الأقل</li>
+          <li data-rule="mix">حروف كبيرة وصغيرة</li>
+          <li data-rule="num">رقم ورمز</li>
+          <li data-rule="common">ليست شائعة ولا تحتوي بريدك</li>
+        </ul>
+        <label class="field"><span>تأكيد كلمة المرور</span>
+          <input type="password" name="confirm" autocomplete="new-password" dir="ltr" required></label>
+        <div class="msg" role="alert"></div>
+        <button class="primary" type="submit"><span id="np-btn">حفظ كلمة المرور</span></button>
+        <button type="button" class="back" data-go="login">رجوع لتسجيل الدخول</button>
+      </form>
+
+      <!-- Done -->
+      <div class="view" id="v-done" hidden>
+        <div class="seal ok"></div>
+        <h2 id="done-title">تم الحفظ</h2>
+        <p class="lead" id="done-lead">سجل دخولك بكلمة المرور الجديدة.</p>
+        <button type="button" class="primary" data-go="login"><span>تسجيل الدخول</span></button>
+      </div>
+
+      <!-- Invalid link -->
+      <div class="view" id="v-invalid" hidden>
+        <div class="seal bad"></div>
+        <h2>الرابط غير صالح</h2>
+        <p class="lead">الرابط منتهي الصلاحية أو مستخدم من قبل. اطلب رابطاً جديداً.</p>
+        <button type="button" class="primary" data-go="forgot"><span>طلب رابط جديد</span></button>
+        <button type="button" class="back" data-go="login">رجوع لتسجيل الدخول</button>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© إكسات ميديا</span>
+      <span class="ltr">exatmedia.com</span>
+      <span class="secure"><i></i> اتصال مشفر</span>
+    </footer>
+  </section>
+</main>
+<script src="/assets/auth.js"></script>
+</body>
+</html>
