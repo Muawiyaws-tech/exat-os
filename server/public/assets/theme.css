@@ -1,0 +1,164 @@
+/* EXAT OS — editorial theme (same language as the sign-in page and the brand guide):
+   black field, 1px hairlines, square corners, Montserrat light for Latin and figures, Cairo for Arabic, red only as accent. */
+:root{
+  --bg:#050608;--side:#08090c;--card:#0b0c10;--edge:#1b1e26;--soft:#12141a;--text:#f4f5f7;--muted:#8b909c;
+  --accent:#ED1C24;--red:#ED1C24;--green:#3fbf8f;--amber:#e3a548;--blue:#7da4ee;--shadow:none;
+  --hair:#1b1e26;--hair2:#2a2e39;--latin:Montserrat,Arial,sans-serif;--ar:Cairo,'Noto Sans Arabic',Tahoma,sans-serif;
+}
+body.light{
+  --bg:#f6f6f4;--side:#ffffff;--card:#ffffff;--edge:#e4e4e0;--soft:#f0f0ed;--text:#0b0c10;--muted:#62666f;
+  --accent:#d0141b;--red:#ED1C24;--green:#13805c;--amber:#9a5f0c;--blue:#2f5fb3;--hair:#e4e4e0;--hair2:#d2d2cc;
+}
+body{font:14.5px/1.7 var(--ar);letter-spacing:0;-webkit-font-smoothing:antialiased;background:var(--bg)}
+::selection{background:var(--red);color:#fff}
+
+/* Radii and shadows: square, flat */
+button,input,select,textarea,.panel,.metric,.taskcard,.column,.pill,.searchbox,.drawer,.toast,.clientcard,.metric-icon,.client-tab,.tabs button,.nav button,.datebox,.inlinebutton,.mini-stats>*,.viewtoggle,.viewtoggle button,.plan-material,.cal-event,.scheduleitem{border-radius:0!important;box-shadow:none!important}
+.bar,.bar i{border-radius:0!important}
+.bar{height:2px!important;background:var(--hair2)!important}
+
+/* Controls */
+button{border:1px solid var(--hair2);background:transparent;transition:border-color .2s,background .2s,color .2s}
+button:hover{border-color:var(--muted);background:var(--soft)}
+button.primary{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important;font-weight:700;letter-spacing:.1px}
+button.primary:hover{background:#c4141b!important;border-color:#c4141b!important}
+button.icon{width:40px;height:40px}
+input,select,textarea{background:var(--card);border:1px solid var(--hair2);color:var(--text);padding:10px 12px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--red)!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--red)}
+.field label{font-size:12px;color:var(--muted);letter-spacing:.1px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid var(--red);outline-offset:2px}
+
+/* Sidebar */
+.sidebar{background:var(--side);border-left:1px solid var(--hair)!important;padding:26px 0 18px!important}
+.brand{padding:4px 26px 26px!important;border-bottom:1px solid var(--hair);margin-bottom:10px}
+.brand small{font-family:var(--latin);letter-spacing:2.4px;font-size:9.5px;text-transform:uppercase}
+.nav-label{font:600 9.5px var(--latin);letter-spacing:2.6px;color:var(--muted);padding:18px 26px 8px!important;text-transform:uppercase;opacity:.75}
+.nav{gap:0!important}
+.nav button{border:0!important;border-right:2px solid transparent!important;padding:11px 24px!important;color:var(--muted);font-size:14px;background:none!important}
+.nav button:hover{color:var(--text);background:var(--soft)!important}
+.nav button.active{color:var(--text)!important;border-right-color:var(--red)!important;background:linear-gradient(270deg,rgba(237,28,36,.09),transparent 70%)!important;font-weight:600}
+.nav button.active svg{color:var(--red)}
+.nav .num{font:600 10.5px var(--latin)!important;background:transparent!important;border:1px solid var(--hair2);border-radius:0!important;color:var(--muted)!important;padding:1px 7px!important}
+.sidebar .pill{border-color:var(--hair2)}
+
+/* Top bar */
+.top{height:64px;background:color-mix(in srgb,var(--bg) 88%,transparent)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)!important;padding:0 32px!important}
+.top-brand-text{font:600 13px var(--latin)!important;letter-spacing:3px}
+.crumb{font-size:13px}
+.searchbox{background:transparent!important;border:1px solid var(--hair2)!important;height:40px}
+.searchbox input{font-size:13px!important}
+.notification-count::after{border-radius:50%}
+
+/* Page head: kicker + light display title */
+.content{padding-top:34px}
+.pagehead{border-bottom:1px solid var(--hair);padding-bottom:22px;margin-bottom:26px!important;align-items:flex-end!important}
+.eyebrow{font:600 10.5px var(--latin)!important;letter-spacing:3px!important;color:var(--red)!important;display:flex;align-items:center;gap:9px;margin-bottom:10px!important;text-transform:uppercase}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+.pagehead h1{font:300 34px/1.3 var(--ar)!important;letter-spacing:-.4px}
+.pagehead .muted{font-size:13px!important}
+
+/* Metrics: big light figures, hairline grid */
+.metrics{gap:0!important;border:1px solid var(--hair);margin-bottom:26px!important}
+.metric{background:transparent!important;border:0!important;border-left:1px solid var(--hair)!important;padding:22px 24px!important;min-height:150px!important;position:relative;transition:background .2s}
+.metric:last-child{border-left:0!important}
+.metric:hover{background:var(--soft)!important}
+.metric::after{content:"";position:absolute;right:0;top:0;height:2px;width:0;background:var(--red);transition:width .35s ease}
+.metric:hover::after{width:100%}
+.metric-icon{background:transparent!important;border:1px solid var(--hair2);width:32px!important;height:32px!important;color:var(--muted)!important}
+.metric strong{font:200 46px/1.15 var(--latin)!important;letter-spacing:-1.5px;margin:14px 0 6px!important}
+.metric.danger strong{color:var(--red)!important}
+.metric.danger .metric-icon{color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.metric.success strong{color:var(--green)!important}
+.metric .hint{font-size:11.5px!important}
+.finance-metrics .panel h2,.metrics .panel h2{font:200 34px var(--latin)!important;letter-spacing:-1px}
+
+/* Panels */
+.panel{background:var(--card)!important;border:1px solid var(--hair)!important}
+.panelhead{border-bottom:1px solid var(--hair)!important;padding:18px 22px!important}
+.panelhead h2{font-size:16px;font-weight:600}
+.panelbody{padding:6px 22px 14px}
+.rowitem{border-bottom:1px solid var(--hair)!important}
+.dashboard-grid{gap:18px!important;margin-bottom:18px!important}
+
+/* Pills: outlined tags */
+.pill{background:transparent!important;border:1px solid var(--hair2)!important;font-size:11px;padding:2px 8px;letter-spacing:.1px}
+.pill.good{color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 40%,transparent)!important}
+.pill.late,.pill.bad{color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 45%,transparent)!important}
+.pill.warn{color:var(--amber)!important;border-color:color-mix(in srgb,var(--amber) 45%,transparent)!important}
+.pill.blue{color:var(--blue)!important;border-color:color-mix(in srgb,var(--blue) 40%,transparent)!important}
+
+/* Tabs */
+.tabs,.client-tabs,.fin-tabs,.personal-tabs{border-bottom:1px solid var(--hair)!important;gap:0!important}
+.tabs button{padding:11px 18px!important;border-bottom:1px solid transparent!important}
+.tabs button.selected{color:var(--text)!important;border-bottom:2px solid var(--red)!important}
+.client-tab{background:transparent!important;border:1px solid var(--hair)!important;margin-left:-1px}
+.client-tab.selected{border-color:var(--hair2)!important;box-shadow:inset 0 -2px var(--red)!important;background:var(--soft)!important}
+.client-tab.selected span{background:var(--red)!important;border-radius:0!important}
+.client-tab span{border-radius:0!important}
+
+/* Task board */
+.column{background:transparent!important;border:1px solid var(--hair)!important;padding:12px!important}
+.colhead{border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:12px!important}
+.taskcard{background:var(--card)!important;border:1px solid var(--hair)!important;transition:border-color .2s,transform .2s}
+.taskcard:hover{border-color:var(--hair2)!important;transform:translateY(-1px)}
+.taskcard .cardfoot{border-top:1px solid var(--hair)!important}
+.column.dragover{border-color:var(--red)!important;background:rgba(237,28,36,.05)!important}
+
+/* Tables */
+table{border-collapse:collapse}
+th{font:600 10.5px var(--latin);letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--hair2)!important;background:transparent!important}
+td{border-bottom:1px solid var(--hair)!important}
+tbody tr:hover td{background:var(--soft)}
+
+/* Drawer */
+.backdrop{background:rgba(3,4,6,.72)!important;backdrop-filter:blur(3px)}
+.drawer{background:var(--card)!important;border-left:1px solid var(--hair2)!important;padding:26px 28px!important;animation:drawerin .28s ease both}
+@keyframes drawerin{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+.drawer .panelhead{padding:0 0 18px!important}
+.drawerfoot{border-top:1px solid var(--hair);padding-top:16px;margin-top:8px}
+
+/* Toast */
+.toast{background:var(--card)!important;border:1px solid var(--hair2)!important;border-right:2px solid var(--green)!important;padding:12px 18px!important}
+
+/* Calendar */
+.cal-today{box-shadow:inset 0 2px var(--red)!important}
+.cal-event{border-right:2px solid currentColor}
+
+/* Placeholder / misc */
+.placeholder{border:1px dashed var(--hair2)!important;background:transparent!important}
+.footer-note{border-right:2px solid var(--hair2);padding:8px 12px;background:var(--soft)}
+.official-wordmark img{max-height:40px}
+.mobilenav{background:var(--side)!important;border-top:1px solid var(--hair)!important}
+.mobilenav button{border:0!important}
+.mobilenav button.active{color:var(--red)!important;box-shadow:inset 0 2px var(--red)!important}
+
+/* Light theme refinements */
+body.light .metric:hover,body.light tbody tr:hover td{background:#f3f3f0}
+body.light .backdrop{background:rgba(10,10,12,.35)!important}
+
+@media(max-width:900px){.pagehead h1{font-size:26px!important}.metric strong{font-size:36px!important}.metric{min-height:120px!important;padding:16px!important}.metrics .metric:nth-child(2){border-left:0!important}.metrics .metric:nth-child(-n+2){border-bottom:1px solid var(--hair)!important}.top{padding:0 14px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Segmented controls (finance tabs, calendar mode): monochrome selection, red stays an accent */
+.fin-tabs{gap:0!important}
+.fin-tabs button{margin-left:-1px}
+.fin-tabs button.primary{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important}
+.finance-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.metrics>.panel{border:0!important;border-left:1px solid var(--hair)!important;border-bottom:1px solid var(--hair)!important;background:transparent!important}
+@media(max-width:900px){.finance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Summary strips (clients, team, plans, personal): same hairline grid as dashboard metrics */
+.directorysummary,.personal-summary,.plan-summary{gap:0!important;border:1px solid var(--hair);margin-bottom:24px!important}
+.directorysummary>div,.personal-summary>div,.plan-summary>div{background:transparent!important;border:0!important;border-left:1px solid var(--hair)!important;border-radius:0!important;padding:20px 22px!important}
+.directorysummary>div:last-child,.personal-summary>div:last-child,.plan-summary>div:last-child{border-left:0!important}
+.directorysummary strong,.personal-summary strong,.plan-summary strong{font:200 38px/1.15 var(--latin)!important;letter-spacing:-1px}
+.mini-stats{border-color:var(--hair)!important}
+.mini-stats b{font:300 26px var(--latin)!important}
+/* Cards keep one quiet action style; red is kept for the page's main action */
+.clientcard button.primary,.panel .panelbody button.primary.small{background:transparent!important;color:var(--text)!important;border-color:var(--hair2)!important;font-weight:600}
+.clientcard button.primary:hover{border-color:var(--red)!important;color:var(--red)!important}
+.clientcard{transition:border-color .2s}
+.clientcard:hover{border-color:var(--hair2)!important}
+.avatar,.largeavatar{border-radius:50%}
+@media(max-width:700px){.top-left button[onclick="previewPicker()"],#syncstate[data-s=saved],.x-acct{display:none!important}.top-left{gap:6px!important}.top-left button.icon{width:38px;height:38px}}

@@ -119,7 +119,7 @@ async function handle(req, env) {
   if (path === '/login' || path === '/login.html') return asset(req, env, '/login.html');
   if (path.startsWith('/assets/') || path === '/favicon.png' || path === '/robots.txt') {
     const res = await asset(req, env, path);
-    if (res.status === 200) return res;
+    if (res.status === 200 || res.status === 304) return res;
   }
   return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
 }
