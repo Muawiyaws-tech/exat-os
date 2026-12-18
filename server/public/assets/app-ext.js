@@ -322,6 +322,38 @@
     r.readAsText(f);
   }
 
+
+  // ---------- dashboard insights ----------
+  function weekStartOf(d) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 1) % 7)); return x; }
+  function insights() {
+    const act = tasks.filter(active);
+    const total = act.length || 1;
+    const pipe = stages.filter(([k]) => k !== 'done').map(([k, n, c]) => ({ k, n, c, v: act.filter((t) => t.status === k).length }));
+    const pipeline = `<div class="x-pipe">${pipe.map((s) => s.v ? `<i style="width:${(s.v / total) * 100}%;background:${s.c}" title="${h(s.n)}: ${s.v}"></i>` : '').join('')}</div>
+      <div class="x-legend">${pipe.map((s) => `<button class="flat" onclick="go('tasks')"><span class="dot" style="color:${s.c}"></span>${h(s.n)} <b class="ltr">${s.v}</b></button>`).join('')}</div>`;
+    const ws = weekStartOf(new Date());
+    const weeks = Array.from({ length: 8 }, (_, i) => { const a = new Date(ws); a.setDate(a.getDate() - (7 - i) * 7); const b = new Date(a); b.setDate(b.getDate() + 7); return { a, b, v: 0 }; });
+    for (const e of history) { const t = new Date(e.at); const w = weeks.find((w) => t >= w.a && t < w.b); if (w) w.v++; }
+    const max = Math.max(1, ...weeks.map((w) => w.v));
+    const thisWeek = weeks[7].v, lastWeek = weeks[6].v;
+    const delta = thisWeek - lastWeek;
+    const trend = `<div class="x-kpi"><strong class="ltr">${thisWeek}</strong><span class="${delta >= 0 ? 'up' : 'down'}">${delta === 0 ? 'مثل الأسبوع الماضي' : (delta > 0 ? '▲ ' : '▼ ') + Math.abs(delta) + ' عن الأسبوع الماضي'}</span></div>
+      <div class="x-bars">${weeks.map((w, i) => `<div title="${w.v}"><i style="height:${Math.max(3, (w.v / max) * 100)}%" class="${i === 7 ? 'now' : ''}"></i></div>`).join('')}</div><div class="sub">مراحل منجزة أسبوعياً · آخر 8 أسابيع</div>`;
+    let third;
+    if (canPage('finance')) {
+      const m = today.slice(0, 7);
+      const inn = round(payments.filter((p) => p.kind === 'client' && inMonth(p.date, m)).reduce((a, p) => a + Number(p.amount || 0), 0));
+      const out = round(payments.filter((p) => p.kind !== 'client' && inMonth(p.date, m)).reduce((a, p) => a + Number(p.amount || 0), 0) + expenses.filter((e) => expActive(e, m)).reduce((a, e) => a + Number(e.amount || 0), 0));
+      const net = round(inn - out);
+      third = panel('مالية الشهر', 'المقبوض والمصروف الفعلي هذا الشهر', `<div class="x-fin"><div><span class="sub">المقبوض</span><strong class="ltr" style="color:var(--green)">${money(inn)}</strong></div><div><span class="sub">المصروف</span><strong class="ltr">${money(out)}</strong></div><div><span class="sub">الصافي</span><strong class="ltr" style="color:${net < 0 ? 'var(--accent)' : 'var(--text)'}">${money(net)}</strong></div></div>`, link('المالية', "go('finance')"));
+    } else {
+      const load = team.map((m) => ({ m, v: act.filter((t) => t.member === m.name).length })).filter((x) => x.v).sort((a, b) => b.v - a.v).slice(0, 4);
+      const lm = Math.max(1, ...load.map((x) => x.v));
+      third = panel('حِمل الفريق', 'المهام المفتوحة لكل شخص', load.map((x) => `<div class="progressrow"><div class="flex"><b>${h(x.m.name)}</b><span class="ltr sub">${x.v}</span></div><div class="bar"><i style="width:${(x.v / lm) * 100}%"></i></div></div>`).join('') || '<div class="empty">لا مهام مفتوحة</div>');
+    }
+    return `<div class="x-insights">${panel('خط الإنتاج', `${act.length} مادة مفتوحة حسب المرحلة`, pipeline)}${panel('وتيرة الإنجاز', 'هذا الأسبوع', trend)}${third}</div>`;
+  }
+
   // ---------- wiring ----------
   function init(st) {
     me = st.me.user; channels = st.me.channels;
@@ -358,6 +390,12 @@
       return head('PREFERENCES', 'الإعدادات', 'المظهر والحساب والنسخ الاحتياطي') + panel('الحساب', 'كلمة المرور، التحقق بخطوتين، والأجهزة', `<div class="rowitem"><div class="grow"><b>${h(me.name)}</b><div class="sub ltr">${h(me.email)}</div></div><button onclick="ExatUI.account()">إدارة حسابي</button><button onclick="ExatSync.logout()">تسجيل الخروج</button></div>`)
         + panel('مظهر الواجهة', 'داكن أو فاتح', `<div class="rowitem"><div class="grow"><b>المظهر</b></div><button onclick="toggleTheme()">${theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}</button></div>`)
         + (admin ? panel('البيانات والنسخ الاحتياطي', 'البيانات محفوظة على الخادم ومتزامنة بين كل الأجهزة', `<div class="rowitem"><div class="grow"><b>تصدير نسخة احتياطية</b><div class="sub">ملف JSON بكل بيانات النظام</div></div><button onclick="ExatUI.exportData()">تصدير</button></div><div class="rowitem"><div class="grow"><b>استيراد بيانات</b><div class="sub">لنقل البيانات من النسخة القديمة: صدّرها من إعداداتها ثم استوردها هنا</div></div><button onclick="this.nextElementSibling.click()">استيراد</button><input type="file" accept="application/json,.json" hidden onchange="ExatUI.importData(this)"></div>`) : '');
+    };
+    const baseDash = dashboard;
+    dashboard = function () {
+      const html = baseDash().replace(' · عينة', '');
+      const i = html.indexOf('<div class="dashboard-grid">');
+      return i < 0 ? html : html.slice(0, i) + insights() + html.slice(i);
     };
     exportBackup = exportData;
     importBackup = importData;
