@@ -162,3 +162,15 @@ body.light .backdrop{background:rgba(10,10,12,.35)!important}
 .clientcard:hover{border-color:var(--hair2)!important}
 .avatar,.largeavatar{border-radius:50%}
 @media(max-width:700px){.top-left button[onclick="previewPicker()"],#syncstate[data-s=saved],.x-acct{display:none!important}.top-left{gap:6px!important}.top-left button.icon{width:38px;height:38px}}
+
+/* ---------- Fillet corners (2026-12-18): soft rounded corners everywhere, same hairline look ---------- */
+:root{--r-sm:8px;--r-md:12px;--r-lg:16px}
+button,input,select,textarea,.pill,.searchbox,.datebox,.inlinebutton,.tabs button,.nav button,.client-tab,.viewtoggle,.metric-icon,.cal-event,.scheduleitem,.plan-material{border-radius:var(--r-sm)!important}
+.viewtoggle button{border-radius:calc(var(--r-sm) - 2px)!important}
+.panel,.taskcard,.column,.clientcard,.toast,.mini-stats>*{border-radius:var(--r-lg)!important}
+.drawer{border-radius:var(--r-lg) 0 0 var(--r-lg)!important}
+.metrics,.directorysummary,.personal-summary,.plan-summary{border-radius:var(--r-lg);overflow:hidden}
+.metrics>.metric,.metrics>.panel,.directorysummary>div,.personal-summary>div,.plan-summary>div{border-radius:0!important}
+.bar,.bar i{border-radius:99px!important}
+.nav .num,.client-tab span,.client-tab.selected span{border-radius:99px!important}
+.tabs button,.client-tab,.fin-tabs button,.personal-tabs button{border-radius:var(--r-sm) var(--r-sm) 0 0!important}

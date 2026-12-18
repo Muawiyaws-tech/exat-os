@@ -41,7 +41,7 @@ h2{margin:0 0 6px;font-size:30px;font-weight:600;letter-spacing:-.3px;line-heigh
 
 .field{display:block;margin-bottom:18px}
 .field>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
-input:not([type=checkbox]){width:100%;height:50px;background:var(--panel);border:1px solid var(--line2);border-radius:0;color:var(--text);padding:0 14px;font:15px Montserrat,Cairo,Arial,sans-serif;outline:none;transition:border-color .2s,background .2s}
+input:not([type=checkbox]){width:100%;height:50px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:0 14px;font:15px Montserrat,Cairo,Arial,sans-serif;outline:none;transition:border-color .2s,background .2s}
 input:not([type=checkbox]):hover{border-color:#3a3f4c}
 input:not([type=checkbox]):focus{border-color:var(--red);background:#11131a}
 input[dir=ltr]{text-align:left}
@@ -61,7 +61,7 @@ input[dir=ltr]{text-align:left}
 .check input:focus-visible+i{outline:2px solid var(--red);outline-offset:2px}
 
 button{font:inherit;cursor:pointer}
-.primary{position:relative;width:100%;height:52px;border:0;border-radius:0;background:var(--red);color:#fff;font-weight:700;font-size:15px;letter-spacing:.2px;overflow:hidden;transition:background .2s}
+.primary{position:relative;width:100%;height:52px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:15px;letter-spacing:.2px;overflow:hidden;transition:background .2s}
 .primary:hover{background:var(--red2)}
 .primary:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(110%);transition:none}
@@ -120,3 +120,10 @@ button{font:inherit;cursor:pointer}
 }
 @media (max-width:380px){.otp input{width:42px!important;height:54px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Fillet corners */
+.step span{border-radius:99px}
+.check i{border-radius:5px}
+.seal{border-radius:14px}
+button{border-radius:10px}
+.otp input{border-radius:12px!important}

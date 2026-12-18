@@ -66,3 +66,7 @@ tr.x-danger td:nth-child(2) b{color:var(--accent)}
 .x-fin strong{font:300 22px Montserrat,Arial,sans-serif}
 @media(max-width:1100px){.x-insights{grid-template-columns:1fr 1fr}.x-insights>:first-child{grid-column:1/-1}}
 @media(max-width:700px){.x-insights{grid-template-columns:1fr}}
+
+/* Fillet corners */
+.x-inline{border-radius:12px}
+.x-insights>*{border-radius:16px}
