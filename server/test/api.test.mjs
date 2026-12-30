@@ -73,6 +73,12 @@ test('setup is protected and one-time', async () => {
   assert.equal(wrongUser.status, 403);
   const ok = await c.req('POST', '/api/setup', { setupToken: code, email: OWNER, name: 'المدير', key: kdf(OWNER, OWNER_PW) });
   assert.equal(ok.status, 200);
+  // fresh database (version 0): a plain state load must still return full data, not "unchanged"
+  await signIn(c, OWNER, OWNER_PW);
+  const st = await c.req('GET', '/api/state');
+  assert.equal(st.status, 200);
+  assert.equal(st.data.full, true, JSON.stringify(st.data));
+  assert.ok(st.data.access);
   const again = await c.req('POST', '/api/setup', { setupToken: SETUP, email: 'x@exat.test', name: 'X', key: kdf('x@exat.test', 'whatever-pass-1') });
   assert.equal(again.status, 403);
 });

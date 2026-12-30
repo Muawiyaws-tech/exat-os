@@ -45,7 +45,9 @@ function ctxInfo(ctx) {
 export async function getState(req, env) {
   const { user } = await requireUser(req, env);
   const ver = await currentVer(env);
-  const since = Number(new URL(req.url).searchParams.get('since'));
+  const sp = new URL(req.url).searchParams.get('since');
+  // No `since` means a full load. Number(null) is 0, which equals the version of an empty database.
+  const since = sp === null || sp === '' ? NaN : Number(sp);
   if (Number.isFinite(since) && since === ver) return json({ ver, unchanged: true });
   const ctx = await loadCtx(env, user);
   if (ctx.admin && Number.isFinite(since) && since > 0 && since < ver) {
