@@ -14,7 +14,7 @@ not_found_handling = "none"
 [[d1_databases]]
 binding = "DB"
 database_name = "exat-os"
-database_id = "b56e39b4-b0ca-411e-a496-8d52fc1a59ec"
+database_id = "2e3788e2-5fa2-4048-bfc0-6a3638a3a525"
 migrations_dir = "migrations"
 
 [vars]

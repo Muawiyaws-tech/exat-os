@@ -94,8 +94,13 @@ export function requireSecret(env, name) {
 
 // AES-GCM for authenticator secrets at rest.
 async function encKey(env) {
-  const raw = fromB64(requireSecret(env, 'ENC_KEY'));
-  const keyBytes = raw.length >= 32 ? raw.slice(0, 32) : new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
+  const secret = requireSecret(env, 'ENC_KEY');
+  let raw;
+  try { raw = /^[A-Za-z0-9+/_=-]+$/.test(secret) ? fromB64(secret) : null; } catch { raw = null; }
+  // Any long passphrase works: non-base64 values (or short ones) are hashed into a 256-bit key.
+  const keyBytes = raw && raw.length >= 32
+    ? raw.slice(0, 32)
+    : new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret)));
   return crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt', 'decrypt']);
 }
 
