@@ -51,6 +51,7 @@ const routes = [
   ['POST', /^\/api\/auth\/accept-invite$/, auth.acceptInvite],
   ['GET', /^\/api\/setup$/, auth.setupStatus],
   ['POST', /^\/api\/setup$/, auth.setup],
+  ['POST', /^\/api\/setup\/code$/, auth.setupCode],
   ['GET', /^\/api\/me$/, auth.me],
   ['POST', /^\/api\/me\/password$/, auth.changePassword],
   ['POST', /^\/api\/me\/mfa$/, auth.startMfaSetup],

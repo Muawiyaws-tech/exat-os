@@ -60,10 +60,18 @@ const owner = new Client();
 
 test('setup is protected and one-time', async () => {
   const c = new Client();
-  assert.deepEqual((await c.req('GET', '/api/setup')).data, { needed: true });
+  assert.deepEqual((await c.req('GET', '/api/setup')).data, { needed: true, emailCode: true });
   const bad = await c.req('POST', '/api/setup', { setupToken: 'wrong', email: OWNER, name: 'Owner', key: kdf(OWNER, OWNER_PW) });
   assert.equal(bad.status, 403);
-  const ok = await c.req('POST', '/api/setup', { setupToken: SETUP, email: OWNER, name: 'المدير', key: kdf(OWNER, OWNER_PW) });
+  // emailed code: only the configured owner address gets one, and the reply never says which
+  const before = (await outbox()).length;
+  assert.equal((await c.req('POST', '/api/setup/code', { email: 'stranger@exat.test' })).status, 200);
+  assert.equal((await outbox()).length, before);
+  assert.equal((await c.req('POST', '/api/setup/code', { email: OWNER })).status, 200);
+  const code = await lastCode(OWNER);
+  const wrongUser = await c.req('POST', '/api/setup', { setupToken: code, email: 'stranger@exat.test', name: 'X', key: kdf('stranger@exat.test', OWNER_PW) });
+  assert.equal(wrongUser.status, 403);
+  const ok = await c.req('POST', '/api/setup', { setupToken: code, email: OWNER, name: 'المدير', key: kdf(OWNER, OWNER_PW) });
   assert.equal(ok.status, 200);
   const again = await c.req('POST', '/api/setup', { setupToken: SETUP, email: 'x@exat.test', name: 'X', key: kdf('x@exat.test', 'whatever-pass-1') });
   assert.equal(again.status, 403);

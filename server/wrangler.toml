@@ -3,6 +3,8 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+# Keep plain variables set in the dashboard (OWNER_EMAIL) across deploys.
+keep_vars = true
 routes = [{ pattern = "os.exatmedia.com", custom_domain = true }]
 
 [assets]
@@ -26,10 +28,15 @@ MAIL_FROM = "EXAT OS <no-reply@exatmedia.com>"
 # Secrets (set with `wrangler secret put NAME`, never commit them):
 #   PEPPER          random 32+ bytes, mixes into every password hash
 #   ENC_KEY         random 32 bytes base64, encrypts authenticator secrets
-#   SETUP_TOKEN     one-time token to create the first owner account
+#   SETUP_TOKEN     optional one-time token to create the first owner account
+#   OWNER_EMAIL     (plain variable, set in the dashboard) the first owner gets an emailed setup code instead
 #   RESEND_API_KEY  email OTP / reset / invites (free tier)
 #   TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM            optional, paid SMS
 #   WA_TOKEN, WA_PHONE_ID, WA_TEMPLATE               optional, paid WhatsApp
 
 [triggers]
 crons = ["17 3 * * *"]
+
+# Cloudflare Email Service: sends OTP / invite / reset emails from exatmedia.com with no API key.
+[[send_email]]
+name = "EMAIL"

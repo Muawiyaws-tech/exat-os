@@ -362,10 +362,50 @@ export async function issueReset(env, req, user) {
   return { link, emailed };
 }
 
-// First owner account. Only works while there are no users, and only with the SETUP_TOKEN secret.
+// First owner account. Only works while there are no users. Proof is either the SETUP_TOKEN secret,
+// or (when OWNER_EMAIL is set) a one-time code emailed to that address, so nobody has to type a secret anywhere.
+const SETUP_CODE_TTL = 15 * MIN;
+const ownerEmail = (env) => normEmail(env.OWNER_EMAIL || '');
+
 export async function setupStatus(req, env) {
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
-  return json({ needed: !n?.n });
+  return json({ needed: !n?.n, emailCode: !!ownerEmail(env) && channels(env).email });
+}
+
+export async function setupCode(req, env) {
+  await limitOrThrow(env, `setup_code:ip:${clientIp(req)}`, 5, HOUR);
+  const body = await readJson(req, 1024);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
+  if (n?.n) throw new HttpError(403, 'setup_done', 'Setup already completed');
+  const email = normEmail(body.email);
+  const owner = ownerEmail(env);
+  // Same answer whether or not the address matches, so the owner address can't be guessed from here.
+  if (owner && validEmail(email) && safeEqual(email, owner)) {
+    const code = randomCode(6);
+    await env.DB.prepare("INSERT INTO meta(key,value) VALUES('setup_code',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+      .bind(JSON.stringify({ hash: await sha256(code), exp: now() + SETUP_CODE_TTL, fails: 0 }))
+      .run();
+    await sendEmail(env, owner, templates.otp(code, 15));
+    await audit(env, req, null, 'setup_code_sent');
+  }
+  return json({ ok: true });
+}
+
+async function setupProofOk(env, email, proof) {
+  if (env.SETUP_TOKEN && safeEqual(String(proof || ''), env.SETUP_TOKEN)) return true;
+  const owner = ownerEmail(env);
+  if (!owner || !safeEqual(email, owner)) return false;
+  const row = await env.DB.prepare("SELECT value FROM meta WHERE key='setup_code'").first();
+  if (!row) return false;
+  const c = JSON.parse(row.value);
+  if (c.exp < now() || c.fails >= MAX_FAILS) return false;
+  if (safeEqual(await sha256(String(proof || '').trim()), c.hash)) {
+    await env.DB.prepare("DELETE FROM meta WHERE key='setup_code'").run();
+    return true;
+  }
+  c.fails += 1;
+  await env.DB.prepare("UPDATE meta SET value=? WHERE key='setup_code'").bind(JSON.stringify(c)).run();
+  return false;
 }
 
 export async function setup(req, env) {
@@ -373,11 +413,12 @@ export async function setup(req, env) {
   const body = await readJson(req, 4096);
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
   if (n?.n) throw new HttpError(403, 'setup_done', 'Setup already completed');
-  if (!safeEqual(body.setupToken, requireSecret(env, 'SETUP_TOKEN'))) {
+  const email = normEmail(body.email);
+  if (!env.SETUP_TOKEN && !ownerEmail(env)) requireSecret(env, 'SETUP_TOKEN');
+  if (!(await setupProofOk(env, email, body.setupToken))) {
     await audit(env, req, null, 'setup_failed');
     throw new HttpError(403, 'bad_setup_token', 'Invalid setup token');
   }
-  const email = normEmail(body.email);
   const name = String(body.name || '').trim().slice(0, 80);
   if (!validEmail(email) || !name || !validKey(body.key)) throw new HttpError(400, 'invalid_input', 'Invalid input');
   const id = crypto.randomUUID();

@@ -95,9 +95,10 @@
         <h2 id="np-title">كلمة مرور جديدة</h2>
         <p class="lead" id="np-lead"></p>
         <div id="np-setup" hidden>
-          <label class="field"><span>رمز التهيئة</span><input name="setupToken" dir="ltr" autocomplete="off"></label>
           <label class="field"><span>الاسم</span><input name="name" autocomplete="name"></label>
           <label class="field"><span>البريد الإلكتروني</span><input type="email" name="email" dir="ltr" autocomplete="username"></label>
+          <button type="button" class="link" id="setup-send" hidden>أرسل رمز التهيئة إلى بريدي</button>
+          <label class="field"><span id="setup-token-label">رمز التهيئة</span><input name="setupToken" dir="ltr" autocomplete="one-time-code" inputmode="text"></label>
         </div>
         <input type="email" name="hiddenEmail" autocomplete="username" hidden>
         <label class="field"><span>كلمة المرور</span>

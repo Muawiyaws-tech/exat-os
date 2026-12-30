@@ -275,6 +275,18 @@
     show('newpw');
   }
 
+  $('#setup-send').addEventListener('click', () => {
+    const email = npForm.elements.email.value.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg(npForm, 'اكتب بريد المدير أولاً.');
+    busy(npForm, async () => {
+      try {
+        await api('/api/setup/code', { email });
+        msg(npForm, 'إذا كان هذا بريد المدير المعتمد، رح يوصلك رمز خلال دقيقة. صالح 15 دقيقة.', true);
+        npForm.elements.setupToken.focus();
+      } catch (err) { msg(npForm, errText(err)); }
+    });
+  });
+
   npForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = npForm.elements;
@@ -318,7 +330,13 @@
     if (location.hash === '#forgot') return show('forgot');
     try {
       const s = await api('/api/setup');
-      if (s.needed) return openNewPw('setup');
+      if (s.needed) {
+        if (s.emailCode) {
+          $('#setup-send').hidden = false;
+          $('#setup-token-label').textContent = 'رمز التهيئة (يوصلك على بريد المدير)';
+        }
+        return openNewPw('setup');
+      }
     } catch {}
     show('login');
   }

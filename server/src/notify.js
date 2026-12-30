@@ -1,4 +1,4 @@
-// Outbound messages: email (Resend, free tier), SMS (Twilio, paid), WhatsApp (Meta Cloud API, paid).
+// Outbound messages: email (Cloudflare Email Service binding, or Resend as fallback), SMS (Twilio, paid), WhatsApp (Meta Cloud API, paid).
 // Providers activate only when their secrets are set. Nothing is sent from the browser.
 import { HttpError } from './util.js';
 
@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 export function channels(env) {
   return {
-    email: !!env.RESEND_API_KEY || isDevOutbox(env),
+    email: !!env.EMAIL || !!env.RESEND_API_KEY || isDevOutbox(env),
     sms: !!(env.TWILIO_SID && env.TWILIO_TOKEN && env.TWILIO_FROM) || isDevOutbox(env),
     whatsapp: !!(env.WA_TOKEN && env.WA_PHONE_ID) || isDevOutbox(env),
   };
@@ -64,6 +64,18 @@ export const templates = {
 
 export async function sendEmail(env, to, tpl) {
   if (isDevOutbox(env)) return devOutbox(env, { channel: 'email', to, subject: tpl.subject, text: tpl.text });
+  if (env.EMAIL && !env.RESEND_API_KEY) {
+    // Cloudflare Email Service: no API key, sends from the onboarded exatmedia.com domain.
+    const m = /^(.*)<([^>]+)>\s*$/.exec(env.MAIL_FROM || '');
+    const from = m ? { email: m[2].trim(), name: m[1].trim() } : env.MAIL_FROM;
+    try {
+      await env.EMAIL.send({ from, to, subject: tpl.subject, html: tpl.html, text: tpl.text });
+      return;
+    } catch (e) {
+      console.error('cf email failed', e?.code || '', e?.message || e);
+      throw new HttpError(502, 'email_failed', 'Email could not be sent');
+    }
+  }
   if (!env.RESEND_API_KEY) throw new HttpError(503, 'email_not_configured', 'Email provider is not configured');
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
