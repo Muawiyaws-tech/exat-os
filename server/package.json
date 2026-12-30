@@ -13,7 +13,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
   },
   "private": true,
