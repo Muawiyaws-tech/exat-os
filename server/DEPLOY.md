@@ -1,6 +1,6 @@
 # نشر EXAT OS على Cloudflare
 
-**الطريقة المفعّلة حالياً:** Cloudflare Workers Builds مربوط بمستودع GitHub (مشروع `exat-os`، الفرع `claude/project-thread-nigmes`، المجلد `/server`). كل دفع على الفرع يبني (`python3 scripts/build-app.py`) ثم يطبّق الترحيلات وينشر (`npx wrangler d1 migrations apply exat-os --remote && npx wrangler deploy`). الأسرار تُضاف من Workers ← exat-os ← Settings ← Variables and secrets.
+**الطريقة المفعّلة حالياً:** Cloudflare Workers Builds مربوط بمستودع GitHub (مشروع `exat-os`، الفرع `claude/project-thread-nigmes`، المجلد `/server`). كل دفع على الفرع يبني (`python3 scripts/build-app.py`) ثم يطبّق الترحيلات وينشر (`npx wrangler d1 migrations apply exat-os --remote && npx wrangler deploy && bash scripts/ensure-secrets.sh`). آخر خطوة تنشئ `PEPPER` و`ENC_KEY` داخل Cloudflare مرة وحدة إذا ما كانوا موجودين، فما حدا بيشوفهم. الأسرار تُضاف من Workers ← exat-os ← Settings ← Variables and secrets.
 
 قاعدة البيانات: D1 `exat-os` على حساب Exat (id `2e3788e2-5fa2-4048-bfc0-6a3638a3a525`).
 
